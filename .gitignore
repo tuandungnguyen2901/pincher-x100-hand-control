@@ -1,0 +1,7 @@
+.venv-bridge/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+# course handout PDF: not ours to redistribute
+*.pdf

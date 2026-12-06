@@ -1,0 +1,19 @@
+services:
+  px100:
+    build: .
+    image: px100-humble
+    container_name: px100
+    ports:
+      - "127.0.0.1:6080:6080"   # browser desktop: http://localhost:6080
+    shm_size: "1gb"             # RViz / Gazebo need more shared memory than the default
+    environment:
+      - ROS_DOMAIN_ID=42
+    volumes:
+      - ./me5250_ws:/root/me5250_ws   # your course code lives on your own computer
+    restart: unless-stopped
+
+    # When working with the Real robot from Linux, or Windows with usbipd-win (NOT possible on macOS)
+    # uncomment and set the host device. It is mapped to /dev/ttyDXL, the port the
+    # Interbotix driver expects by default.
+    # devices:
+    #   - /dev/ttyUSB0:/dev/ttyDXL
